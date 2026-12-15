@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DealStation · Apresentação</title>
+  <meta name="description" content="DealStation: ferramenta própria para gerenciar a loja no Mercado Livre com produtos de fornecedores parceiros.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --black:#000; --graphite:#1c1f26; --line:#2a2e38; --navy:#0a1633; --purple:#8a5cff; --green:#35d07f; --text:#eef0f6; --dim:#9aa1b4; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: linear-gradient(180deg, var(--navy), var(--black) 60%) fixed; color: var(--text); font: 400 1.05rem/1.6 "Instrument Sans", system-ui, sans-serif; }
+    .wrap { max-width: 70rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+    header { padding: 4.5rem 0 3rem; }
+    .marca { display: inline-flex; gap: 4px; margin-bottom: 1.5rem; }
+    .marca span { width: 12px; height: 12px; border-radius: 3px; background: var(--purple); }
+    .marca span:nth-child(2) { background: #2f5bd3; } .marca span:nth-child(3) { background: var(--green); }
+    h1 { font: 800 clamp(2.75rem, 8vw, 5.5rem)/.95 "Unbounded", sans-serif; letter-spacing: -.035em; }
+    .lede { margin-top: 1.5rem; max-width: 42rem; font-size: 1.2rem; color: var(--dim); }
+    .selo { display: inline-block; margin-top: 1.5rem; padding: .4rem .85rem; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; color: var(--dim); }
+    h2 { font: 600 1.6rem/1.2 "Unbounded", sans-serif; margin-bottom: 1rem; }
+    section { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+    .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .item { padding: 1.25rem; border: 1px solid var(--line); border-radius: 18px; background: rgba(28,31,38,.6); }
+    .item strong { display: block; margin-bottom: .35rem; }
+    .item p { color: var(--dim); font-size: .95rem; }
+    ol.fluxo { list-style: none; counter-reset: p; display: grid; gap: .75rem; margin-top: 1.25rem; }
+    ol.fluxo li { counter-increment: p; display: flex; gap: .9rem; align-items: baseline; }
+    ol.fluxo li::before { content: counter(p); flex: 0 0 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--purple); font: 700 .85rem "Unbounded", sans-serif; }
+    figure { margin-top: 1.75rem; }
+    figure img { width: 100%; border-radius: 18px; border: 1px solid var(--line); display: block; }
+    figcaption { margin-top: .6rem; color: var(--dim); font-size: .92rem; }
+    .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    ul.lista { margin: 1rem 0 0 1.2rem; display: grid; gap: .45rem; }
+    footer { padding: 2.5rem 0 4rem; color: var(--dim); font-size: .9rem; border-top: 1px solid var(--line); }
+    @media (max-width: 760px) { .duas { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="marca" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h1>DealStation</h1>
+      <p class="lede">Ferramenta própria para gerenciar a minha loja no Mercado Livre: encontrar fornecedores parceiros, montar o catálogo, calcular o preço de venda e publicar os anúncios, acompanhando vendas e envios.</p>
+      <span class="selo">Uso pessoal · conecta apenas a minha própria conta de vendedor</span>
+    </header>
+
+    <section aria-labelledby="como">
+      <h2 id="como">Como funciona</h2>
+      <ol class="fluxo">
+        <li>Encontro um fornecedor e confiro quem é a empresa (CNPJ, domínio e situação na Receita Federal).</li>
+        <li>Depois de aprovar a parceria, monto o catálogo com os produtos autorizados, cada variação com custo e estoque.</li>
+        <li>Defino o preço de venda vendo quanto sobra por unidade depois do custo, da tarifa e do frete.</li>
+        <li>Publico o anúncio na minha loja só depois de conferir e confirmar.</li>
+        <li>Acompanho cada venda: fornecedor, variação, pagamento ao parceiro, despacho e rastreio.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="ml">
+      <h2 id="ml">O que o app vai fazer com a API do Mercado Livre</h2>
+      <p class="lede" style="margin-top:0;font-size:1rem">A integração com o Mercado Livre é a próxima etapa e depende da aprovação da aplicação. As demais partes mostradas abaixo já funcionam.</p>
+      <div class="grade">
+        <div class="item"><strong>Anúncios</strong><p>Publicar anúncios dos produtos do catálogo e atualizar preço e estoque de cada variação.</p></div>
+        <div class="item"><strong>Categorias e tarifas</strong><p>Consultar a categoria certa e a tarifa de venda para calcular o lucro antes de publicar.</p></div>
+        <div class="item"><strong>Vendas e envios</strong><p>Acompanhar pedidos aprovados e o status de envio e rastreio para atender o comprador.</p></div>
+        <div class="item"><strong>Segurança</strong><p>Login com autorização oficial (OAuth). Credenciais guardadas criptografadas no servidor, nunca no navegador.</p></div>
+      </div>
+      <ul class="lista">
+        <li>Nenhuma publicação é feita sem a minha confirmação.</li>
+        <li>Somente a minha conta de vendedor é conectada; o app não é oferecido a terceiros.</li>
+        <li>Nenhum dado de comprador é compartilhado fora do Mercado Livre.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="telas">
+      <h2 id="telas">Telas do app</h2>
+      <figure>
+        <img src="imagens/painel.png" alt="Painel inicial do DealStation com os módulos Ofertas, Radar de Produtos, Editor, Calendário, Conexões, Grupos e Histórico">
+        <figcaption>Painel com os módulos do app.</figcaption>
+      </figure>
+      <div class="duas">
+        <figure>
+          <img src="imagens/fornecedor.jpg" alt="Análise de um fornecedor com identidade confirmada, condições de venda e contato comercial">
+          <figcaption>Análise do fornecedor: identidade, condições de venda e contato.</figcaption>
+        </figure>
+        <figure>
+          <img src="imagens/ofertas.png" alt="Lista de ofertas com preço, comissão e botões de ação">
+          <figcaption>Ofertas cadastradas (dados de demonstração).</figcaption>
+        </figure>
+      </div>
+      <figure>
+        <img src="imagens/editor.png" alt="Editor de publicação com legenda, destinos e prévia">
+        <figcaption>Editor para preparar a divulgação de cada oferta.</figcaption>
+      </figure>
+      <figure>
+        <img src="imagens/entrada.png" alt="Tela de entrada do DealStation">
+        <figcaption>Tela de entrada.</figcaption>
+      </figure>
+    </section>
+
+    <footer>
+      DealStation · projeto pessoal em desenvolvimento (2026). As telas mostram dados de demonstração.
+    </footer>
+  </div>
+</body>
+</html>
