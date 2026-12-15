@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>DealStation · Conectando ao Mercado Livre</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0a1633; color: #eef0f6; font: 400 1.05rem/1.6 system-ui, sans-serif; }
+    main { max-width: 32rem; padding: 2rem; text-align: center; }
+    a { color: #8a5cff; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Conectando ao DealStation…</h1>
+    <p id="msg">Voltando para o DealStation no seu computador.</p>
+    <p><a id="link" href="#">Clique aqui se não voltar sozinho</a></p>
+  </main>
+  <script>
+    // O Mercado Livre devolve o "code" para esta página pública.
+    // Ela só repassa os parâmetros para o DealStation que roda no próprio computador (localhost).
+    // O code sozinho não dá acesso: a troca exige a chave secreta e o verificador PKCE, que ficam só no app.
+    var destino = "http://localhost:3000/api/mercadolivre/callback" + window.location.search;
+    document.getElementById("link").href = destino;
+    if (!window.location.search) {
+      document.getElementById("msg").textContent = "Esta página só é usada durante a conexão com o Mercado Livre.";
+    } else {
+      window.location.replace(destino);
+    }
+  </script>
+</body>
+</html>
